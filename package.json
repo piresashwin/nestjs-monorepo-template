@@ -1,0 +1,22 @@
+{
+  "name": "@template/monorepo",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "setup": "tsx scripts/setup.ts",
+    "gen:module": "tsx tools/gen-module/index.ts"
+  },
+  "devDependencies": {
+    "turbo": "^1.13.0",
+    "tsx": "^4.7.1",
+    "@clack/prompts": "^0.7.0",
+    "typescript": "^5.4.3",
+    "prettier": "^3.2.5"
+  },
+  "packageManager": "pnpm@9.0.0"
+}

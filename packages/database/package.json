@@ -1,0 +1,30 @@
+{
+  "name": "@template/database",
+  "version": "0.0.0",
+  "private": true,
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts",
+    "dev": "tsup src/index.ts --format cjs,esm --dts --watch",
+    "lint": "eslint \"src/**/*.ts\"",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:studio": "drizzle-kit studio"
+  },
+  "dependencies": {
+    "@template/domain": "workspace:*",
+    "@nestjs/common": "^10.0.0",
+    "drizzle-orm": "^0.30.8",
+    "postgres": "^3.4.4"
+  },
+  "devDependencies": {
+    "@template/typescript-config": "workspace:*",
+    "@template/eslint-config": "workspace:*",
+    "drizzle-kit": "^0.20.14",
+    "tsup": "^8.0.2",
+    "typescript": "^5.4.3"
+  }
+}

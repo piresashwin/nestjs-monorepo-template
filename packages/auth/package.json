@@ -1,0 +1,26 @@
+{
+  "name": "@template/auth",
+  "version": "0.0.0",
+  "private": true,
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts",
+    "dev": "tsup src/index.ts --format cjs,esm --dts --watch",
+    "lint": "eslint \"src/**/*.ts\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@nestjs/common": "^10.0.0",
+    "@supabase/supabase-js": "^2.42.4",
+    "jsonwebtoken": "^9.0.2"
+  },
+  "devDependencies": {
+    "@template/typescript-config": "workspace:*",
+    "@template/eslint-config": "workspace:*",
+    "@types/jsonwebtoken": "^9.0.6",
+    "tsup": "^8.0.2",
+    "typescript": "^5.4.3"
+  }
+}

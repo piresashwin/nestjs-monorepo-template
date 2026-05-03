@@ -1,0 +1,10 @@
+import { drizzle } from 'drizzle-orm/postgres-js';
+import postgres from 'postgres';
+import * as schema from './schema/users.schema';
+
+export const createDatabaseClient = (connectionString: string) => {
+  const client = postgres(connectionString);
+  return drizzle(client, { schema });
+};
+
+export type Database = ReturnType<typeof createDatabaseClient>;
